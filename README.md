@@ -43,6 +43,7 @@ HoloCard(
     imageUrl: 'assets/card_image.png',
     width: 300,
     height: 420,
+    imagePadding: EdgeInsets.all(16),
     showGlitter: true,
     showHolo: true,
     showRainbow: true,
@@ -58,6 +59,7 @@ HoloCard(
 | imageUrl | String | 必須 | カード画像のパス |
 | width | double | 300 | カードの幅 |
 | height | double | 420 | カードの高さ |
+| imagePadding | EdgeInsetsGeometry | EdgeInsets.zero | カードの端と画像の間の余白 |
 | showGlitter | bool | true | キラキラエフェクトの表示 |
 | showHolo | bool | true | ホログラムエフェクトの表示 |
 | showRainbow | bool | true | 虹色エフェクトの表示 |

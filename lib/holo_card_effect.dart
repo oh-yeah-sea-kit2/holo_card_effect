@@ -7,6 +7,7 @@ class HoloCard extends StatefulWidget {
   final String imageUrl;
   final double width;
   final double height;
+  final EdgeInsetsGeometry imagePadding;
   final bool showGlitter;
   final bool showHolo;
   final bool showRainbow;
@@ -18,6 +19,7 @@ class HoloCard extends StatefulWidget {
     required this.imageUrl,
     this.width = 300,
     this.height = 420,
+    this.imagePadding = EdgeInsets.zero,
     this.showGlitter = true,
     this.showHolo = true,
     this.showRainbow = true,
@@ -77,11 +79,11 @@ class _HoloCardState extends State<HoloCard> {
             0.2 - (_rotationX / 35),
           ),
           colors: [
-            Colors.white.withOpacity(0.0),
-            Colors.white.withOpacity(
-              ((_rotationY.abs() + _rotationX.abs()) / 70) * 0.7,
-            ),
-            Colors.white.withOpacity(0.0),
+            Colors.white.withAlpha(((0.0) * 255).round()),
+            Colors.white.withAlpha(
+                ((((_rotationY.abs() + _rotationX.abs()) / 70) * 0.7) * 255)
+                    .round()),
+            Colors.white.withAlpha(((0.0) * 255).round()),
           ],
           stops: const [0.2, 0.5, 0.8],
         ),
@@ -102,14 +104,14 @@ class _HoloCardState extends State<HoloCard> {
             1.0 - (_rotationX / 35),
           ),
           colors: [
-            Colors.white.withOpacity(0.0),
-            Colors.white.withOpacity(
-              ((_rotationY.abs() + _rotationX.abs()) / 70) * 0.3,
-            ),
-            Colors.white.withOpacity(
-              ((_rotationY.abs() + _rotationX.abs()) / 70) * 0.6,
-            ),
-            Colors.white.withOpacity(0.0),
+            Colors.white.withAlpha(((0.0) * 255).round()),
+            Colors.white.withAlpha(
+                ((((_rotationY.abs() + _rotationX.abs()) / 70) * 0.3) * 255)
+                    .round()),
+            Colors.white.withAlpha(
+                ((((_rotationY.abs() + _rotationX.abs()) / 70) * 0.6) * 255)
+                    .round()),
+            Colors.white.withAlpha(((0.0) * 255).round()),
           ],
           stops: const [0.0, 0.3, 0.5, 1.0],
         ),
@@ -121,9 +123,9 @@ class _HoloCardState extends State<HoloCard> {
     return Container(
       decoration: BoxDecoration(
         border: Border.all(
-          color: Colors.white.withOpacity(
-            ((_rotationY.abs() + _rotationX.abs()) / 70) * 0.5,
-          ),
+          color: Colors.white.withAlpha(
+              ((((_rotationY.abs() + _rotationX.abs()) / 70) * 0.5) * 255)
+                  .round()),
           width: 1,
         ),
         borderRadius: BorderRadius.circular(15),
@@ -137,10 +139,10 @@ class _HoloCardState extends State<HoloCard> {
             (_rotationX / 70),
           ),
           colors: [
-            Colors.white.withOpacity(0.0),
-            Colors.white.withOpacity(
-              ((_rotationY.abs() + _rotationX.abs()) / 70) * 0.2,
-            ),
+            Colors.white.withAlpha(((0.0) * 255).round()),
+            Colors.white.withAlpha(
+                ((((_rotationY.abs() + _rotationX.abs()) / 70) * 0.2) * 255)
+                    .round()),
           ],
           stops: const [0.8, 1.0],
         ),
@@ -154,9 +156,9 @@ class _HoloCardState extends State<HoloCard> {
       child: ShaderMask(
         shaderCallback: (bounds) => LinearGradient(
           colors: [
-            Colors.white.withOpacity(0.0),
-            Colors.white.withOpacity(0.2),
-            Colors.white.withOpacity(0.0),
+            Colors.white.withAlpha(((0.0) * 255).round()),
+            Colors.white.withAlpha(((0.2) * 255).round()),
+            Colors.white.withAlpha(((0.0) * 255).round()),
           ],
           stops: const [0.0, 0.5, 1.0],
           begin: Alignment(
@@ -173,7 +175,7 @@ class _HoloCardState extends State<HoloCard> {
           shaderCallback: (bounds) => LinearGradient(
             colors: [
               Colors.transparent,
-              Colors.white.withOpacity(0.1),
+              Colors.white.withAlpha(((0.1) * 255).round()),
               Colors.transparent,
             ],
             stops: const [0.0, 0.5, 1.0],
@@ -197,9 +199,9 @@ class _HoloCardState extends State<HoloCard> {
       child: ShaderMask(
         shaderCallback: (bounds) => LinearGradient(
           colors: [
-            Colors.white.withOpacity(0.0),
-            Colors.white.withOpacity(0.7),
-            Colors.white.withOpacity(0.0),
+            Colors.white.withAlpha(((0.0) * 255).round()),
+            Colors.white.withAlpha(((0.7) * 255).round()),
+            Colors.white.withAlpha(((0.0) * 255).round()),
           ],
           stops: const [0.0, 0.5, 1.0],
           begin: Alignment(
@@ -216,7 +218,7 @@ class _HoloCardState extends State<HoloCard> {
           shaderCallback: (bounds) => LinearGradient(
             colors: [
               Colors.transparent,
-              Colors.white.withOpacity(0.5),
+              Colors.white.withAlpha(((0.5) * 255).round()),
               Colors.transparent,
             ],
             stops: const [0.0, 0.5, 1.0],
@@ -228,7 +230,7 @@ class _HoloCardState extends State<HoloCard> {
             fit: BoxFit.cover,
             width: double.infinity,
             height: double.infinity,
-            color: Colors.white.withOpacity(0.7),
+            color: Colors.white.withAlpha(((0.7) * 255).round()),
             colorBlendMode: BlendMode.hardLight,
           ),
         ),
@@ -240,18 +242,24 @@ class _HoloCardState extends State<HoloCard> {
     return ShaderMask(
       shaderCallback: (bounds) => LinearGradient(
         colors: [
-          const Color(0xFFff0084)
-              .withOpacity(0.35 * ((_rotationY.abs() + _rotationX.abs()) / 70)),
-          const Color(0xFFfca400)
-              .withOpacity(0.3 * ((_rotationY.abs() + _rotationX.abs()) / 70)),
-          const Color(0xFFffff00)
-              .withOpacity(0.25 * ((_rotationY.abs() + _rotationX.abs()) / 70)),
-          const Color(0xFF00ff8a)
-              .withOpacity(0.25 * ((_rotationY.abs() + _rotationX.abs()) / 70)),
-          const Color(0xFF00cfff)
-              .withOpacity(0.3 * ((_rotationY.abs() + _rotationX.abs()) / 70)),
-          const Color(0xFFcc4cfa)
-              .withOpacity(0.35 * ((_rotationY.abs() + _rotationX.abs()) / 70)),
+          const Color(0xFFff0084).withAlpha(
+              ((0.35 * ((_rotationY.abs() + _rotationX.abs()) / 70)) * 255)
+                  .round()),
+          const Color(0xFFfca400).withAlpha(
+              ((0.3 * ((_rotationY.abs() + _rotationX.abs()) / 70)) * 255)
+                  .round()),
+          const Color(0xFFffff00).withAlpha(
+              ((0.25 * ((_rotationY.abs() + _rotationX.abs()) / 70)) * 255)
+                  .round()),
+          const Color(0xFF00ff8a).withAlpha(
+              ((0.25 * ((_rotationY.abs() + _rotationX.abs()) / 70)) * 255)
+                  .round()),
+          const Color(0xFF00cfff).withAlpha(
+              ((0.3 * ((_rotationY.abs() + _rotationX.abs()) / 70)) * 255)
+                  .round()),
+          const Color(0xFFcc4cfa).withAlpha(
+              ((0.35 * ((_rotationY.abs() + _rotationX.abs()) / 70)) * 255)
+                  .round()),
         ],
         begin: Alignment(
           -1.2 + (_rotationY / 35),
@@ -275,7 +283,7 @@ class _HoloCardState extends State<HoloCard> {
               (_rotationX / 70),
             ),
             colors: [
-              Colors.white.withOpacity(0.4),
+              Colors.white.withAlpha(((0.4) * 255).round()),
               Colors.transparent,
             ],
             stops: const [0.0, 0.9],
@@ -305,36 +313,38 @@ class _HoloCardState extends State<HoloCard> {
             boxShadow: widget.showShadow
                 ? [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.2),
+                      color: Colors.black.withAlpha(((0.2) * 255).round()),
                       blurRadius: 30,
                       spreadRadius: -5,
                       offset: const Offset(0, 0),
                     ),
                     BoxShadow(
                       color: Color.lerp(
-                        const Color(0xFFfac),
+                        const Color(0x000fffac),
                         const Color(0xFFddccaa),
                         0.5,
                       )!
-                          .withOpacity(0.3),
+                          .withAlpha(((0.3) * 255).round()),
                       blurRadius: 45,
                       spreadRadius: -8,
                       offset: const Offset(0, 0),
                     ),
                     BoxShadow(
-                      color: const Color(0xFFfac).withOpacity(0.4),
+                      color: const Color(0x000fffac)
+                          .withAlpha(((0.4) * 255).round()),
                       blurRadius: 30,
                       spreadRadius: -5,
                       offset: const Offset(-15, -15),
                     ),
                     BoxShadow(
-                      color: const Color(0xFFddccaa).withOpacity(0.4),
+                      color: const Color(0xFFddccaa)
+                          .withAlpha(((0.4) * 255).round()),
                       blurRadius: 30,
                       spreadRadius: -5,
                       offset: const Offset(15, 15),
                     ),
                     BoxShadow(
-                      color: Colors.white.withOpacity(0.2),
+                      color: Colors.white.withAlpha(((0.2) * 255).round()),
                       blurRadius: 60,
                       spreadRadius: -10,
                       offset: const Offset(0, 0),
@@ -346,19 +356,22 @@ class _HoloCardState extends State<HoloCard> {
             borderRadius: BorderRadius.circular(15),
             child: Stack(
               children: [
-                widget.isNetworkImage
-                    ? Image.network(
-                        widget.imageUrl,
-                        fit: BoxFit.cover,
-                        width: double.infinity,
-                        height: double.infinity,
-                      )
-                    : Image.asset(
-                        widget.imageUrl,
-                        fit: BoxFit.cover,
-                        width: double.infinity,
-                        height: double.infinity,
-                      ),
+                Padding(
+                  padding: widget.imagePadding,
+                  child: widget.isNetworkImage
+                      ? Image.network(
+                          widget.imageUrl,
+                          fit: BoxFit.cover,
+                          width: double.infinity,
+                          height: double.infinity,
+                        )
+                      : Image.asset(
+                          widget.imageUrl,
+                          fit: BoxFit.cover,
+                          width: double.infinity,
+                          height: double.infinity,
+                        ),
+                ),
                 if (widget.showGloss) ...[
                   _buildGlossEffect(),
                   _buildPlasticGlossEffect(),
