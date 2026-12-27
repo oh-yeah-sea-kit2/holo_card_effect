@@ -3,6 +3,43 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:holo_card_effect/holo_card_effect.dart';
 
 void main() {
+  testWidgets('HoloCard - 画像の余白を指定できる', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: Center(
+            child: HoloCard(
+              imageUrl: 'test/assets/test_image.png',
+              width: 200,
+              height: 300,
+              imagePadding: EdgeInsets.fromLTRB(10, 20, 30, 40),
+              showGlitter: false,
+              showHolo: false,
+              showRainbow: false,
+              showShadow: false,
+              showGloss: false,
+            ),
+          ),
+        ),
+      ),
+    );
+
+    final card = tester.getRect(find.byType(HoloCard));
+    final image = tester.getRect(find.descendant(
+      of: find.byType(HoloCard),
+      matching: find.byType(Image),
+    ));
+    expect(
+        image,
+        Rect.fromLTRB(
+            card.left + 10, card.top + 20, card.right - 30, card.bottom - 40));
+  });
+
+  test('HoloCard - 画像の余白の既定値はゼロ', () {
+    const card = HoloCard(imageUrl: 'test/assets/test_image.png');
+    expect(card.imagePadding, EdgeInsets.zero);
+  });
+
   testWidgets('HoloCard - 基本的なレンダリングテスト', (WidgetTester tester) async {
     await tester.pumpWidget(
       const MaterialApp(
